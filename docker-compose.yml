@@ -1,0 +1,64 @@
+# ==========================================
+# Docker Compose
+# Real-Time Financial Fraud Detection System
+# ==========================================
+
+version: "3.8"
+
+services:
+
+  # ----------------------------------------
+  # PostgreSQL Database
+  # ----------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: fraud_db
+    environment:
+      POSTGRES_DB: fraud_detection
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------
+  # FastAPI Backend
+  # ----------------------------------------
+  backend:
+    build: .
+    container_name: fraud_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: fraud_detection
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./ml/models:/app/ml/models
+      - ./ml/artifacts:/app/ml/artifacts
+      - ./data:/app/data
+
+  # ----------------------------------------
+  # React Frontend
+  # ----------------------------------------
+  frontend:
+    build: ./frontend
+    container_name: fraud_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

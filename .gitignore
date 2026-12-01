@@ -22,3 +22,20 @@ Thumbs.db
 
 # VS Code
 .vscode/
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs
+logs/*.log
+
+# SQLite
+*.db
+
+# Docker
+*.tar
+
+# IDE
+.idea/
