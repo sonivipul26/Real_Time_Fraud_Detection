@@ -1,0 +1,40 @@
+{
+    "block_threshold": 0.3372,
+    "review_threshold": 0.0067,
+    "assumptions": {
+        "cost_missed_fraud": 500.0,
+        "cost_false_alarm": 5.0,
+        "min_block_precision": 0.9
+    },
+    "average_precision": 0.8227,
+    "at_default_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9259,
+        "recall": 0.7895,
+        "TP": 75,
+        "FP": 6,
+        "FN": 20,
+        "TN": 56645,
+        "total_cost": 10030.0
+    },
+    "at_block_threshold": {
+        "threshold": 0.3372,
+        "precision": 0.9048,
+        "recall": 0.8,
+        "TP": 76,
+        "FP": 8,
+        "FN": 19,
+        "TN": 56643,
+        "total_cost": 9540.0
+    },
+    "at_review_threshold": {
+        "threshold": 0.0067,
+        "precision": 0.3522,
+        "recall": 0.8526,
+        "TP": 81,
+        "FP": 149,
+        "FN": 14,
+        "TN": 56502,
+        "total_cost": 7745.0
+    }
+}

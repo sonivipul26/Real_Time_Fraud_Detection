@@ -56,9 +56,17 @@ LOGISTIC_MODEL_PATH = MODELS_DIR / "logistic_regression.pkl"
 
 RANDOM_FOREST_MODEL_PATH = MODELS_DIR / "random_forest.pkl"
 
+XGBOOST_MODEL_PATH = MODELS_DIR / "xgboost.pkl"
+
+XGBOOST_TUNED_MODEL_PATH = MODELS_DIR / "xgboost_tuned.pkl"
+
 
 # ==============================
 # Saved Artifacts
 # ==============================
 
 SCALER_PATH = ARTIFACTS_DIR / "scaler.pkl"
+
+THRESHOLD_PATH = ARTIFACTS_DIR / "threshold.json"
+
+METRICS_PATH = ARTIFACTS_DIR / "metrics.json"
